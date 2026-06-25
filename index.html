@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Nandini — Twenty-Three</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --midnight: #0a0c14;
+  --ink: #05070d;
+  --night: #11141f;
+  --night-2: #161a28;
+  --champagne: #e8d4a0;
+  --gold: #f5cb5c;
+  --gold-bright: #ffd966;
+  --electric: #2a6df0;
+  --electric-soft: #5a8df8;
+  --cream: #f5efe1;
+  --mist: rgba(232, 212, 160, 0.55);
+  --dim: rgba(245, 239, 225, 0.5);
+  --hairline: rgba(232, 212, 160, 0.15);
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ============ RESET ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--midnight);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; }
+::selection { background: var(--gold); color: var(--ink); }
+
+/* ============ BACKGROUND PARTICLES ============ */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold-bright), 0 0 16px rgba(255, 217, 102, 0.4);
+  animation: float-up linear infinite;
+  opacity: 0;
+}
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% { transform: translateY(-110vh) translateX(40px); opacity: 0; }
+}
+
+/* ============ CUSTOM CURSOR SPARKLE ============ */
+.cursor-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  width: 6px;
+  height: 6px;
+  background: var(--gold-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold-bright);
+  opacity: 0;
+  transition: opacity 0.3s;
+  mix-blend-mode: screen;
+}
+
+/* ============ NAV ============ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.75rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream);
+  font-weight: 400;
+}
+nav .brand { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; letter-spacing: 0.02em; text-transform: none; font-weight: 500; }
+nav .menu { display: flex; gap: 2rem; }
+nav .menu a { color: inherit; text-decoration: none; opacity: 0.75; transition: opacity 0.3s; }
+nav .menu a:hover { opacity: 1; }
+@media (max-width: 720px) {
+  nav { padding: 1.25rem 1.5rem; }
+  nav .menu { display: none; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('images/hero-cake-portrait.jpg') center 22% / cover no-repeat;
+  filter: brightness(0.6) saturate(1.05) contrast(1.05);
+  animation: ken-burns 22s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes ken-burns {
+  0% { transform: scale(1.05) translate(0, 0); }
+  100% { transform: scale(1.18) translate(-2%, -1.5%); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(245, 203, 92, 0.08) 0%, transparent 35%),
+    linear-gradient(180deg, rgba(10, 12, 20, 0.55) 0%, rgba(10, 12, 20, 0.35) 38%, rgba(10, 12, 20, 0.55) 65%, var(--midnight) 100%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1000px;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fade-in 1.5s 0.5s forwards;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--champagne);
+  vertical-align: middle;
+  margin: 0 1rem;
+  opacity: 0.6;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 14vw, 11rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.hero h1 .letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 .accent {
+  color: var(--gold);
+  font-style: italic;
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--champagne);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fade-in 1.5s 2s forwards;
+  margin-bottom: 0.75rem;
+}
+.hero-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--mist);
+  opacity: 0;
+  animation: fade-in 1.5s 2.4s forwards;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mist);
+  opacity: 0;
+  animation: fade-in 1.5s 3s forwards;
+}
+.scroll-cue::after {
+  content: '';
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--champagne), transparent);
+  animation: line-pulse 2s ease-in-out infinite;
+}
+@keyframes line-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.6); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+/* ============ SECTION BASE ============ */
+section {
+  position: relative;
+  padding: 8rem 2rem;
+  z-index: 2;
+}
+@media (max-width: 720px) {
+  section { padding: 5rem 1.25rem; }
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.chapter-label .num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--gold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.chapter-label .line {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+  max-width: 100px;
+}
+.chapter-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-bottom: 3rem;
+  color: var(--cream);
+}
+.chapter-title em {
+  font-style: italic;
+  color: var(--champagne);
+  font-weight: 300;
+}
+
+/* ============ DEDICATION ============ */
+.dedication {
+  text-align: center;
+  padding: 10rem 2rem;
+}
+.dedication-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  line-height: 1.4;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--cream);
+}
+.dedication-quote .accent {
+  color: var(--gold);
+  font-weight: 400;
+}
+.sparkler {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+}
+.sparkler::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--gold-bright);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 12px var(--gold-bright),
+    0 0 24px var(--gold),
+    0 0 40px rgba(245, 203, 92, 0.5);
+  animation: flicker 0.15s ease-in-out infinite alternate;
+}
+.sparkler::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px white;
+  animation: flicker 0.1s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+/* ============ MARQUEE ============ */
+.marquee {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+  padding: 2rem 0;
+  background: var(--ink);
+  position: relative;
+  z-index: 3;
+}
+.marquee-track {
+  display: flex;
+  gap: 4rem;
+  white-space: nowrap;
+  animation: marquee 35s linear infinite;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--champagne);
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: 4rem; }
+.marquee-track span::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============ CHAPTER 01: THE SURPRISE ============ */
+.surprise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.surprise-grid .lead {
+  grid-column: 1 / -1;
+  margin-bottom: 2rem;
+}
+.surprise-hero {
+  grid-column: 1 / -1;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.surprise-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s ease;
+}
+.surprise-hero:hover img { transform: scale(1.04); }
+.surprise-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 2rem;
+}
+.surprise-tall {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.surprise-tall img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.surprise-text {
+  padding-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--cream);
+  font-weight: 300;
+}
+.surprise-text em { font-style: italic; color: var(--gold); }
+@media (max-width: 720px) {
+  .surprise-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .surprise-side { padding-top: 0; }
+  .surprise-text { padding-top: 0; font-size: 1.25rem; }
+}
+
+/* ============ CHAPTER 02: TWENTY-THREE ============ */
+.twentythree {
+  background: linear-gradient(180deg, var(--midnight) 0%, var(--night) 50%, var(--midnight) 100%);
+}
+.tt-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.tt-big-number {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(8rem, 22vw, 18rem);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--gold);
+  text-shadow: 0 0 60px rgba(245, 203, 92, 0.3);
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+.tt-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--champagne);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.tt-body {
+  font-size: 1rem;
+  color: var(--dim);
+  max-width: 420px;
+  line-height: 1.8;
+}
+.tt-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.tt-images > div {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+}
+.tt-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform 1s ease;
+}
+.tt-images > div:hover img { transform: scale(1.05); }
+.tt-images > div:nth-child(1) { transform: translateY(-2rem); }
+.tt-images > div:nth-child(2) { transform: translateY(2rem); }
+@media (max-width: 720px) {
+  .tt-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .tt-images > div:nth-child(1),
+  .tt-images > div:nth-child(2) { transform: none; }
+}
+
+/* ============ CHAPTER 03: THE CAKE ============ */
+.cake-section { background: var(--ink); }
+.cake-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.cake-mosaic .tile {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+  background: var(--night);
+}
+.cake-mosaic .tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform 1.2s ease, filter 0.6s ease;
+}
+.cake-mosaic .tile:hover img { transform: scale(1.06); filter: brightness(1.1); }
+.cake-mosaic .t1 { grid-column: span 2; grid-row: span 3; aspect-ratio: auto; }
+.cake-mosaic .t1 img { object-position: center 38%; }
+@media (max-width: 720px) {
+  .cake-mosaic { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .cake-mosaic .t1 { grid-column: span 2; grid-row: span 2; aspect-ratio: 3 / 4; }
+}
+
+/* ============ CHAPTER 04: THE PEOPLE ============ */
+.people-section { padding-top: 0; }
+.people-banner {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  min-height: 500px;
+  overflow: hidden;
+  margin-bottom: 6rem;
+}
+.people-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.people-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,12,20,0.4) 0%, transparent 30%, transparent 70%, var(--midnight) 100%);
+}
+.people-banner-text {
+  position: absolute;
+  bottom: 4rem;
+  left: 4rem;
+  z-index: 2;
+  max-width: 600px;
+}
+.people-banner-text .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1rem;
+}
+.people-banner-text h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  color: var(--cream);
+}
+.people-banner-text h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+@media (max-width: 720px) {
+  .people-banner-text { left: 1.5rem; bottom: 2rem; right: 1.5rem; }
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.people-grid .person {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+}
+.people-grid .person img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 1.2s ease, filter 0.8s ease;
+}
+.people-grid .person::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(5,7,13,0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.people-grid .person:hover img { transform: scale(1.05); }
+.people-grid .person:hover::after { opacity: 1; }
+@media (max-width: 720px) {
+  .people-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+}
+
+/* ============ INTIMATE STRIP ============ */
+.intimate {
+  margin-top: 6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.intimate-text {
+  padding: 3rem 2rem;
+}
+.intimate-text .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+}
+.intimate-text h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.intimate-text h3 em { font-style: italic; color: var(--gold); }
+.intimate-text p {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--dim);
+  font-weight: 300;
+}
+.intimate-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.intimate-stack > div {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.intimate-stack img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 1s ease; }
+.intimate-stack > div:hover img { transform: scale(1.05); }
+.intimate-stack > div:nth-child(odd) { transform: translateY(-1.5rem); }
+.intimate-stack > div:nth-child(even) { transform: translateY(1.5rem); }
+@media (max-width: 720px) {
+  .intimate { grid-template-columns: 1fr; }
+  .intimate-text { padding: 1rem; }
+  .intimate-stack > div:nth-child(odd),
+  .intimate-stack > div:nth-child(even) { transform: none; }
+}
+
+/* ============ CLOSING ============ */
+.closing {
+  text-align: center;
+  padding: 12rem 2rem 8rem;
+  position: relative;
+  overflow: hidden;
+}
+.closing-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center bottom, rgba(245, 203, 92, 0.08) 0%, transparent 60%);
+  z-index: 0;
+}
+.closing-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.closing-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 2.5rem;
+}
+.closing h2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.15;
+  margin-bottom: 2.5rem;
+  color: var(--cream);
+}
+.closing h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.closing p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--dim);
+  margin-bottom: 4rem;
+  line-height: 1.5;
+}
+.closing-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+.closing-signature .heart {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+footer {
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-top: 1px solid var(--hairline);
+  position: relative;
+  z-index: 2;
+}
+
+/* ============ VIDEO MOMENT ============ */
+.video-moment {
+  position: relative;
+  padding: 0;
+  background: var(--ink);
+}
+.video-moment-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 90vh;
+  overflow: hidden;
+  background: #000;
+}
+.video-moment-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.95) saturate(1.05);
+}
+.video-moment-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5,7,13,0.45) 0%, transparent 25%, transparent 70%, rgba(5,7,13,0.55) 100%),
+    linear-gradient(90deg, rgba(5,7,13,0.25) 0%, transparent 15%, transparent 85%, rgba(5,7,13,0.25) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.video-moment-label {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 3;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(5, 7, 13, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+.video-moment-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+  animation: rec-pulse 1.6s ease-in-out infinite;
+}
+@keyframes rec-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.video-moment-caption {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  color: var(--cream);
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+  letter-spacing: 0.01em;
+}
+.video-moment-caption em { color: var(--gold); font-style: italic; }
+@media (max-width: 720px) {
+  .video-moment-wrap { aspect-ratio: 4 / 5; }
+  .video-moment-label { top: 1rem; left: 1rem; font-size: 0.6rem; padding: 0.5rem 0.85rem; }
+  .video-moment-caption { bottom: 1.5rem; left: 1rem; right: 1rem; font-size: 1.1rem; }
+}
+
+/* ============ REVEAL ANIMATIONS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-stagger.in > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+.reveal-stagger.in > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.reveal-stagger.in > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+.reveal-stagger.in > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+.reveal-stagger.in > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+.reveal-stagger.in > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+.reveal-stagger.in > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.6s; }
+
+/* ============ ACCESSIBILITY ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-bg { animation: none; }
+  .particle { display: none; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<!-- Cursor sparkle -->
+<div class="cursor-sparkle" id="cursor-sparkle" aria-hidden="true"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="brand">N.</div>
+  <div class="menu">
+    <a href="#surprise">surprise</a>
+    <a href="#twentythree">twenty-three</a>
+    <a href="#cake">cake</a>
+    <a href="#people">people</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="eyebrow">a tribute</div>
+    <h1 aria-label="Nandini">
+      <span class="letter" style="animation-delay: 0.8s">N</span><span class="letter" style="animation-delay: 0.9s">a</span><span class="letter" style="animation-delay: 1.0s">n</span><span class="letter" style="animation-delay: 1.1s">d</span><span class="letter" style="animation-delay: 1.2s">i</span><span class="letter" style="animation-delay: 1.3s">n</span><span class="letter" style="animation-delay: 1.4s">i</span>
+    </h1>
+    <div class="hero-sub">twenty&#8209;three, and shining</div>
+    <div class="hero-meta">a night to remember</div>
+  </div>
+  <div class="scroll-cue">scroll</div>
+</header>
+
+<!-- ============ DEDICATION ============ -->
+<section class="dedication">
+  <div class="sparkler" aria-hidden="true"></div>
+  <p class="dedication-quote reveal">
+    Some birthdays you remember <span class="accent">by the year.</span><br>
+    This one — by the <em>people who stood in the dark</em><br>
+    holding light, just for you.
+  </p>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>happy birthday Nandini</span>
+    <span>twenty three</span>
+    <span>happy birthday Nandini</span>
+    <span>twenty three</span>
+    <span>happy birthday Nandini</span>
+    <span>twenty three</span>
+    <span>happy birthday Nandini</span>
+    <span>twenty three</span>
+  </div>
+</div>
+
+<!-- ============ CHAPTER 01: SURPRISE ============ -->
+<section id="surprise">
+  <div class="container">
+    <div class="chapter-label reveal">
+      <span class="num">01</span>
+      <span>The Surprise</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter-title reveal">A trunk full of <em>fairy lights</em>,<br>and you, walking in.</h2>
+
+    <div class="surprise-grid">
+      <div class="surprise-hero reveal">
+        <img src="images/02-surprise.jpg" alt="Nandini in a blue dress, arms wide, surrounded by friends filming with phones, an open car trunk glowing behind her with party lights">
+      </div>
+      <div class="surprise-tall reveal">
+        <img src="images/01-portrait-peace.jpg" alt="Nandini smiling, peace signs in both hands, beside the decorated trunk holding a teddy bear and cake">
+      </div>
+      <div class="surprise-text reveal">
+        <p>The trunk lifted, the lights came on, and for a second the whole car park went quiet. Then everyone laughed at once. <em>Surprise.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO MOMENT: SLOW-MO REVEAL ============ -->
+<section class="video-moment">
+  <div class="video-moment-wrap reveal">
+    <div class="video-moment-label">the moment</div>
+    <video autoplay muted loop playsinline preload="metadata" poster="images/reveal-poster.jpg" aria-label="Slow motion clip of Nandini walking up to the decorated trunk on the night of her surprise birthday">
+      <source src="images/reveal.mp4" type="video/mp4">
+      Your browser doesn't support embedded video. <a href="images/reveal.mp4" style="color: var(--gold);">Download the clip</a>.
+    </video>
+    <p class="video-moment-caption">the seconds before she <em>knew.</em></p>
+  </div>
+</section>
+
+<!-- Single full-bleed detail shot -->
+<section style="padding: 0;">
+  <div class="surprise-hero reveal" style="aspect-ratio: 21/9; border-radius: 0;">
+    <img src="images/20-trunk-detail.jpg" alt="Inside the decorated trunk — teddy bear, a happy birthday banner, fairy lights, balloons, and gift boxes nestled together" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02: TWENTY-THREE ============ -->
+<section id="twentythree" class="twentythree">
+  <div class="container">
+    <div class="chapter-label reveal">
+      <span class="num">02</span>
+      <span>Twenty-Three</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="tt-layout">
+      <div>
+        <div class="tt-big-number reveal">23</div>
+        <p class="tt-caption reveal">a number that's never just a number.</p>
+        <p class="tt-body reveal">A year of becoming — softer in some places, sharper in others. Of finding the friends who'd block off a Tuesday night just to hang fairy lights in a car park because <em style="color:var(--champagne)">you deserve a moment like this.</em></p>
+      </div>
+      <div class="tt-images reveal-stagger">
+        <div><img src="images/04-twenty-three.jpg" alt="Nandini holding a golden 23 sparkler, looking down at a bouquet"></div>
+        <div><img src="images/03-bouquet-smile.jpg" alt="Nandini smiling brightly, holding a white bouquet wrapped in mint tissue"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03: THE CAKE ============ -->
+<section id="cake" class="cake-section">
+  <div class="container">
+    <div class="chapter-label reveal">
+      <span class="num">03</span>
+      <span>The Cake</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter-title reveal">Oreos, berries,<br>and a single tall <em>flame.</em></h2>
+
+    <div class="cake-mosaic reveal-stagger">
+      <div class="tile t1"><img src="images/18-sparkler-cake.jpg" alt="Nandini holding the chocolate cake with a tall lit sparkler-candle, friends clapping beside her"></div>
+      <div class="tile"><img src="images/16-cake-closeup.jpg" alt="Close-up of the chocolate cake topped with Oreos and fresh berries"></div>
+      <div class="tile"><img src="images/13-cake-bite.jpg" alt="Nandini being fed a bite of cake by a friend, both laughing"></div>
+      <div class="tile"><img src="images/10-friend-cake.jpg" alt="A friend in a check shirt smiling broadly, holding the chocolate cake beside Nandini"></div>
+      <div class="tile"><img src="images/12-cake-feed.jpg" alt="A friend in a floral dress feeding Nandini a piece of cake, both grinning"></div>
+      <div class="tile"><img src="images/17-cake-feed-3.jpg" alt="Nandini playfully feeding cake to a curly-haired friend, both laughing"></div>
+      <div class="tile"><img src="images/14-cake-feed-2.jpg" alt="Another friend feeding Nandini a piece of cake"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04: THE PEOPLE ============ -->
+<section id="people" class="people-section">
+  <div class="people-banner reveal">
+    <img src="images/girls-banner-wide.jpg" alt="Nandini in the centre holding her golden 23 sparkler-shaped candle, five friends around her all pointing at her and laughing">
+    <div class="people-banner-text">
+      <div class="label">Chapter 04</div>
+      <h2>The <em>ones</em> who showed up.</h2>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="chapter-label reveal">
+      <span class="num">—</span>
+      <span>Frames from the night</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="people-grid reveal-stagger">
+      <div class="person"><img src="images/05-group-men.jpg" alt="Nandini with three of her friends, all smiling, in front of the decorated trunk"></div>
+      <div class="person"><img src="images/11-friend-pair.jpg" alt="Nandini smiling beside a friend in a striped jumper"></div>
+      <div class="person"><img src="images/15-friend-pose.jpg" alt="Nandini standing beside a friend in a white shirt, both relaxed and smiling"></div>
+    </div>
+
+    <div class="intimate">
+      <div class="intimate-text reveal">
+        <div class="label">A little softer</div>
+        <h3>The frames where <em>nobody's posing.</em></h3>
+        <p>Just laughter mid-sentence, hands holding flowers, a head leaning on a shoulder, a sparkler burning down. The good ones.</p>
+      </div>
+      <div class="intimate-stack reveal-stagger">
+        <div><img src="images/06-hug-flowers.jpg" alt="Nandini holding her bouquet, smiling with a friend's arm around her shoulder"></div>
+        <div><img src="images/09-teddy-couple.jpg" alt="Nandini holding the giant teddy bear, friend beside her, both grinning"></div>
+        <div><img src="images/07-couple-bench.jpg" alt="Nandini and a friend seated on the back of the trunk, smiling at the camera"></div>
+        <div><img src="images/08-couple-laugh.jpg" alt="Nandini and a friend laughing together on the back of the trunk"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="closing-bg" aria-hidden="true"></div>
+  <div class="closing-content">
+    <div class="sparkler" aria-hidden="true"></div>
+    <div class="closing-label">a wish</div>
+    <h2>Here's to the year where the <em>light finds you,</em><br>even in the dark car parks.</h2>
+    <p>Happy birthday, Nandini.<br>Twenty-three looks beautiful on you.</p>
+    <div class="closing-signature">
+      <span>made with</span>
+      <span class="heart" aria-hidden="true"></span>
+      <span>for the birthday girl</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Nandini · twenty-three · the night to remember</div>
+</footer>
+
+<script>
+  // ============ Floating golden particles ============
+  (function spawnParticles() {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const count = window.innerWidth < 720 ? 18 : 36;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 2 + 1.5;
+      p.style.width = p.style.height = size + 'px';
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.bottom = '-10px';
+      p.style.animationDuration = (Math.random() * 18 + 14) + 's';
+      p.style.animationDelay = (Math.random() * 16) + 's';
+      p.style.opacity = Math.random() * 0.5 + 0.3;
+      container.appendChild(p);
+    }
+  })();
+
+  // ============ Intersection-based reveal ============
+  (function reveals() {
+    const els = document.querySelectorAll('.reveal, .reveal-stagger');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ============ Cursor sparkle (desktop only, respects reduced motion) ============
+  (function cursorSparkle() {
+    if (window.matchMedia('(hover: none)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const dot = document.getElementById('cursor-sparkle');
+    if (!dot) return;
+    let x = 0, y = 0, tx = 0, ty = 0;
+    let active = false;
+
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!active) {
+        active = true;
+        dot.style.opacity = '0.8';
+      }
+      // occasionally spawn a trailing sparkle
+      if (Math.random() < 0.08) {
+        spawnTrail(e.clientX, e.clientY);
+      }
+    });
+
+    document.addEventListener('mouseleave', () => {
+      active = false;
+      dot.style.opacity = '0';
+    });
+
+    function loop() {
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      dot.style.transform = `translate(${x - 3}px, ${y - 3}px)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    function spawnTrail(px, py) {
+      const t = document.createElement('div');
+      t.style.cssText = `
+        position: fixed;
+        left: ${px}px;
+        top: ${py}px;
+        width: 4px;
+        height: 4px;
+        background: var(--gold-bright);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--gold);
+        pointer-events: none;
+        z-index: 9998;
+        mix-blend-mode: screen;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      `;
+      document.body.appendChild(t);
+      requestAnimationFrame(() => {
+        t.style.opacity = '0';
+        t.style.transform = `translate(-50%, -50%) translateY(-20px) scale(0.3)`;
+      });
+      setTimeout(() => t.remove(), 900);
+    }
+  })();
+
+  // ============ Smooth-scroll for nav (smooth-behavior fallback) ============
+  document.querySelectorAll('nav .menu a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // ============ Video — respect reduced motion, retry autoplay, pause off-screen ============
+  (function videoHandling() {
+    const vid = document.querySelector('.video-moment-wrap video');
+    if (!vid) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      vid.pause();
+      vid.removeAttribute('autoplay');
+      vid.setAttribute('controls', '');
+      return;
+    }
+
+    // Try to start playback (some browsers need a nudge)
+    const tryPlay = () => vid.play().catch(() => {});
+    tryPlay();
+    document.addEventListener('click', tryPlay, { once: true });
+    document.addEventListener('scroll', tryPlay, { once: true });
+
+    // Pause when off-screen to save resources
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) vid.play().catch(() => {});
+        else vid.pause();
+      });
+    }, { threshold: 0.1 });
+    io.observe(vid);
+  })();
+</script>
+
+</body>
+</html>
